@@ -1,11 +1,15 @@
+
 /*
     Enter your query here and follow these instructions:
-    1. Please append a semicolon ";" at the end of the query and enter your query 
-    in a single line to avoid error.
-    2. The AS keyword causes errors, so follow this convention: "Select t.Field 
-    From table1 t" instead of "select t.Field From table1 AS t"
+    1. Please append a semicolon ";" at the end of the query and enter your query in a single line to avoid error.
+    2. The AS keyword causes errors, so follow this convention: "Select t.Field From table1 t" instead of "select t.Field From table1 AS t"
     3. Type your code immediately after comment. Don't leave any blank line.
 */
+SELECT DISTINCT CITY
+FROM STATION
+WHERE LOWER(LEFT(CITY, 1)) NOT IN ('a', 'e', 'i', 'o', 'u')
+   and LOWER(RIGHT(CITY, 1)) NOT IN ('a', 'e', 'i', 'o', 'u');
+
 
 -- Synced seamlessly with LeetHub Pro
 -- Pro features: https://bit.ly/leethubpro | Free version: https://bit.ly/leethubv4
