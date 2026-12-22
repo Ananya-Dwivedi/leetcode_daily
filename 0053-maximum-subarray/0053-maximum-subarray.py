@@ -1,5 +1,7 @@
 class Solution(object):
     def maxSubArray(self, nums):
+    
+        
         current_sum=nums[0]
         max_sum=nums[0]
 
