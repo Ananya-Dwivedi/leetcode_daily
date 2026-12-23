@@ -5,13 +5,18 @@ class Solution(object):
         max_prod=nums[0]
 
         for i in range(1,len(nums)):
-            if nums[i]<0:
-        
-                current_max,current_min=current_min,current_max
-                
-            current_max=max(current_max * nums[i],nums[i])        
-            current_min=min(current_min * nums[i],nums[i])        
-            max_prod=max(max_prod,current_max) 
+            
+            num = nums[i]
+
+            a = num
+            b = current_max * num
+            c = current_min * num
+
+            current_max = max(a, b, c)
+            current_min = min(a, b, c)
+
+            max_prod = max(max_prod, current_max)
+
 
         return max_prod       
 
