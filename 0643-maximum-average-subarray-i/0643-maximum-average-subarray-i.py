@@ -1,31 +1,13 @@
-class Solution(object):
-    def findMaxAverage(self, nums, k):
-        window=nums[:k]
-        current_sum=sum(window)
-        max_sum=current_sum
-        
-        left=0
-        for right in range(k,len(nums)):
-            current_sum=current_sum-nums[left]+nums[right]
-            max_sum=max(max_sum,current_sum)
-            left+=1
+class Solution:
+    def findMaxAverage(self, nums: list[int], k: int) -> float:
+        window_sum=sum(nums[:k])
+        max_sum=window_sum
 
-        return float(max_sum)/k
+        for i in range(k,len(nums)):
+            window_sum=window_sum-nums[i-k]+nums[i]
+            max_sum=max(window_sum,max_sum)
 
-
-        # max_avg=float("-inf")
-        # for i in range(len(nums)):
-        #     window=nums[i:k+i]
-        #     if len(window)==k:
-
-        #         total=sum(window)
-        #         avg=float(total)/k
-        #         max_avg=max(avg,max_avg)
-
-        # return max_avg
-            
-
-                
+        return max_sum/k
         
 
 # Synced seamlessly with LeetHub Pro
